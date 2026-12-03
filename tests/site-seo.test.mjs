@@ -45,3 +45,21 @@ test('les déploiements Vercel de ce dépôt ne sont pas indexés', async () => 
   const header = vercel.headers?.find((h) => h.source === '/(.*)')?.headers?.find((h) => h.key === 'X-Robots-Tag');
   assert.equal(header?.value, 'noindex, nofollow');
 });
+
+test('chaque URL du sitemap a un canonical identique et n’est pas en noindex (legal/ inclus)', async () => {
+  const sitemap = await read('sitemap.xml');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length >= 17);
+  for (const loc of locs) {
+    const path = new URL(loc).pathname.replace(/^\//, '') || 'index.html';
+    const file = path.endsWith('/') ? `${path}index.html` : path;
+    const html = await read(file);
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    assert.equal(canonical, loc, `${file} : canonical attendu ${loc}`);
+    assert.doesNotMatch(html, /<meta[^>]+name="robots"[^>]+noindex/i, `${file} : noindex dans le sitemap`);
+  }
+});
+
+test('404.html est en noindex (la page redirige en JS vers l’accueil)', async () => {
+  assert.match(await read('404.html'), /<meta name="robots" content="noindex">/);
+});
