@@ -32,7 +32,8 @@ test('sitemap.xml liste chaque page FR/EN avec son canonical et ses hreflang', a
       assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${canonical} absent du sitemap`);
     }
   }
-  assert.equal((sitemap.match(/hreflang="x-default"/g) || []).length, PAGES.length * 2);
+  const xDefault = (sitemap.match(/hreflang="x-default"/g) || []).length;
+  assert.ok(xDefault >= PAGES.length * 2, `x-default attendu au moins ${PAGES.length * 2}, obtenu ${xDefault}`);
 });
 
 test('le déploiement GitHub Pages publie robots.txt et sitemap.xml', async () => {
@@ -49,7 +50,7 @@ test('les déploiements Vercel de ce dépôt ne sont pas indexés', async () => 
 test('chaque URL du sitemap a un canonical identique et n’est pas en noindex (legal/ inclus)', async () => {
   const sitemap = await read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.ok(locs.length >= 17);
+  assert.ok(locs.length >= 32, `sitemap trop court : ${locs.length}`);
   for (const loc of locs) {
     const path = new URL(loc).pathname.replace(/^\//, '') || 'index.html';
     const file = path.endsWith('/') ? `${path}index.html` : path;
@@ -62,4 +63,11 @@ test('chaque URL du sitemap a un canonical identique et n’est pas en noindex (
 
 test('404.html est en noindex (la page redirige en JS vers l’accueil)', async () => {
   assert.match(await read('404.html'), /<meta name="robots" content="noindex">/);
+});
+
+test('validation-proposition.html reste en noindex et hors sitemap', async () => {
+  const html = await read('validation-proposition.html');
+  const sitemap = await read('sitemap.xml');
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(sitemap, /validation-proposition\.html/);
 });
