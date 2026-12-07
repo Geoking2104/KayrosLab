@@ -77,4 +77,6 @@ jobs:
       - name: Run console core security and decision-thread tests
         run: node --test core/connector-config.test.mjs tests/hybrid-agent-gateway.test.mjs tests/console-pages-deploy.test.mjs tests/deploy-pm2-jlist.test.mjs
       - name: Compile-check isolated TimesFM service
-        run: python -m py_compile backend/timesfm-service/timesfm_service.py
+        run: |
+          python -m py_compile backend/timesfm-service/timesfm_service.py backend/timesfm-service/inference_runner.py backend/timesfm-service/forecast_worker.py
+          python -m unittest discover -s backend/timesfm-service -p 'test_*.py'
