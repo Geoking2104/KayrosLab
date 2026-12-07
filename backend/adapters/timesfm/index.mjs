@@ -173,7 +173,7 @@ export function createTimesFMClient({
         signal: AbortSignal.timeout(Math.min(timeoutMs, 5_000)),
       });
       const body = await response.json().catch(() => null);
-      return { enabled: true, available: response.ok, endpoint: baseUrl, service: body };
+      return { enabled: true, available: response.ok && body?.forecast_admissible !== false, endpoint: baseUrl, service: body };
     } catch (error) {
       return { enabled: true, available: false, endpoint: baseUrl, error: error.message };
     }

@@ -12,6 +12,8 @@ services:
       TIMESFM_MAX_CONTEXT: ${TIMESFM_MAX_CONTEXT:-1024}
       TIMESFM_MAX_HORIZON: ${TIMESFM_MAX_HORIZON:-256}
       TIMESFM_MAX_BATCH: ${KAYROS_TIMESFM_MAX_BATCH:-32}
+      TIMESFM_MIN_AVAILABLE_MIB: ${TIMESFM_MIN_AVAILABLE_MIB:-3072}
+      TIMESFM_INFERENCE_TIMEOUT_SECONDS: ${TIMESFM_INFERENCE_TIMEOUT_SECONDS:-25}
       TIMESFM_TORCH_THREADS: ${TIMESFM_TORCH_THREADS:-2}
       TIMESFM_API_TOKEN: ${KAYROS_TIMESFM_TOKEN:-}
     volumes:
@@ -27,7 +29,7 @@ services:
     mem_limit: 6g
     cpus: 2.0
     healthcheck:
-      test: ["CMD", "python", "-c", "import json,urllib.request; data=json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)); raise SystemExit(0 if data.get('model_loaded') else 1)"]
+      test: ["CMD", "python", "-c", "import json,urllib.request; data=json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)); raise SystemExit(0 if data.get('status') == 'ok' else 1)"]
       interval: 30s
       timeout: 5s
       start_period: 10m
