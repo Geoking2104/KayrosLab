@@ -2,6 +2,20 @@
 
 KayrosLab exposes a stateless **Streamable HTTP MCP server** at `POST /mcp`. It lets AI coding tools discover and consume governed KayrosLab APIs without copying API schemas into prompts or exposing a broad backend secret.
 
+## Pilote conversationnel avec un comité de la console
+
+Sur une instance qui intègre ce pilote, configurer le chat avec le transport **Streamable HTTP**, l’URL `https://<hôte-api>/v1/public/mcp` et l’en-tête `Authorization: Bearer <clé d’intégration>`. Dans **Console → Intégrations**, créer une clé dédiée au pilote, sélectionner le collectif et accorder les scopes nécessaires. Conserver la clé dans le gestionnaire de secrets du client.
+
+| Outil | Scope | Usage |
+|---|---|---|
+| `kayros_list_committees` | `collectives:read` | Choisir le comité parmi ceux accessibles à la clé. |
+| `kayros_submit_decision` | `missions:write` | Transmettre `collective_id`, `question`, un `request_id` unique et éventuellement `context` et `profile`. Conserver les arguments exacts pour un rejeu et le `mission_id` pour le suivi. |
+| `kayros_get_decision` | `missions:read` | Relire le dossier au tour suivant avec son `mission_id`. Afficher la recommandation, les conditions, les indicateurs de simulation ou de dégradation et le lien vers la console. |
+
+Pour essayer le parcours, demander au chat « Soumets la remise proposée à mon comité avec le profil demo », puis « Où en est cette décision ? ». Le profil `demo` simule les avis. Le profil par défaut `fast` sollicite le moteur configuré. Après `completed`, le verdict du comité est consultatif. L’arbitrage d’un membre habilité dans la console fait passer le dossier à `arbitrated` et renseigne `human_decision`. Le chat peut ensuite relire cette décision.
+
+L’accès correspond au compte de service et au périmètre de la clé. Utiliser un connecteur privé ou un backend client qui conserve la clé. L’accès individuel depuis un chat partagé nécessite une intégration d’identité déléguée. Le suivi dans le chat se fait à la demande. Les webhooks du tenant restent disponibles pour un backend qui gère les notifications. Voir [le contrat des missions](API.md).
+
 ## Security model
 
 - One random token per coding tool or automation.

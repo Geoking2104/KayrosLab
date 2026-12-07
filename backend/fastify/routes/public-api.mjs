@@ -127,6 +127,9 @@ export default async function publicApiRoutes(app) {
     const fingerprint = requestFingerprint(input);
 
     const replay = async (existing) => {
+      if (!collectiveAllowed(principal, existing.room_id)) {
+        return reply.code(404).send({ error: 'collectif introuvable', code: 'collective_not_found' });
+      }
       if (existing.request_sha256 && existing.request_sha256 !== fingerprint) {
         return reply.code(409).send({ error: 'Idempotency-Key déjà utilisée avec une requête différente', code: 'idempotency_key_reused', mission_id: existing.mission_id });
       }
