@@ -2,10 +2,10 @@ name: Site tests
 
 on:
   pull_request:
-    paths: ['index.html', 'index.fr.html', '*.html', 'marketing.css', 'assets/**', 'robots.txt', 'sitemap.xml', 'tests/**', 'deploy/ovh-vps/assemble-www.sh', '.github/workflows/site-tests.yml', '.github/workflows/deploy-positionning-pages.yml']
+    paths: ['index.html', 'index.fr.html', '*.html', '*.md', '*.csv', '*.txt', 'marketing.css', 'assets/**', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'tests/**', 'deploy/ovh-vps/assemble-www.sh', '.github/workflows/site-tests.yml', '.github/workflows/deploy-positionning-pages.yml']
   push:
     branches: [main]
-    paths: ['index.html', 'index.fr.html', '*.html', 'marketing.css', 'assets/**', 'robots.txt', 'sitemap.xml', 'tests/**', 'deploy/ovh-vps/assemble-www.sh', '.github/workflows/site-tests.yml']
+    paths: ['index.html', 'index.fr.html', '*.html', '*.md', '*.csv', '*.txt', 'marketing.css', 'assets/**', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'tests/**', 'deploy/ovh-vps/assemble-www.sh', '.github/workflows/site-tests.yml']
 
 jobs:
   site:

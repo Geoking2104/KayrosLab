@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>White Paper — Listen: From Weak Signal to Strategic Decision &bull; KayrosLab</title>
+<meta name="description" content="White paper on Listen: from weak signals to a strategic decision, with scoring, context enrichment and regulatory risk detection.">
 <link rel="canonical" href="https://www.kayroslab.com/whitepaper-listen.html">
 <link rel="alternate" hreflang="en" href="https://www.kayroslab.com/whitepaper-listen.html">
 <link rel="alternate" hreflang="fr" href="https://www.kayroslab.com/livret-blanc-ecouter.html">
@@ -74,6 +75,8 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 .flow__arrow{color:#0176d3;font-size:0.7rem;opacity:0.5}
 @media print{body{background:#f3f2f2}.page{margin:0;box-shadow:none;width:210mm;min-height:297mm}}
 @media screen and (max-width:800px){.page{width:100%;min-height:auto;padding:10mm 15mm}.cover__title{font-size:1.6rem}.grid-2{grid-template-columns:1fr}}
+h2.as-h1{font-family:var(--font-display),sans-serif;font-size:1.7rem;font-weight:700;margin-bottom:4mm;color:#181818;border:0;padding:0}
+h2.as-h1 .highlight,h2.as-h1 span.highlight{color:#0176d3}
 </style>
   <link rel="stylesheet" href="./tokens.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,7 +111,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 2: TABLE OF CONTENTS ===== -->
 <div class="page">
-  <h1>Table of Contents</h1>
+  <h2 class="as-h1">Table of Contents</h2>
   <div style="margin-top:8mm">
     <div class="toc">
       <ol>
@@ -129,7 +132,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 3: INTRODUCTION ===== -->
 <div class="page">
-  <h1>1. <span class="highlight">Introduction</span></h1>
+  <h2 class="as-h1">1. <span class="highlight">Introduction</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">The Strategic Noise Problem.</span></p>
   <p>Organizations have never had access to so much data. Sensors, social media, patent publications, analyst reports, field feedback, regulatory feeds — the volume of available information grows exponentially. Yet <strong>the quality of strategic decisions does not follow</strong>.</p>
   <p>This paradox has a name: <strong>strategic noise</strong>. The overabundance of unfiltered, uncontextualized, and unprioritized information drowns truly valuable signals under a flood of anecdotal, redundant, or misleading data. As volume increases, the signal-to-noise ratio degrades — and the risk of missing a competitive rupture grows.</p>
@@ -165,7 +168,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 4: WEAK SIGNALS ===== -->
 <div class="page">
-  <h1>2. <span class="highlight">The Nature of Weak Signals</span></h1>
+  <h2 class="as-h1">2. <span class="highlight">The Nature of Weak Signals</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">Why the most important signals are the hardest to see.</span></p>
   <p>A <strong>weak signal</strong> is a fragmentary, often ambiguous piece of information that emerges at the edges of mainstream flows. It precedes a trend, announces a rupture, signals an emerging risk. By definition, it is not yet validated, not yet measurable at scale — and therefore <strong>easy to ignore</strong>.</p>
 
@@ -190,7 +193,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 5: ARCHITECTURE ===== -->
 <div class="page">
-  <h1>3. <span class="highlight">Architecture of Listen</span></h1>
+  <h2 class="as-h1">3. <span class="highlight">Architecture of Listen</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">The noise-to-signal-to-intelligence pipeline.</span></p>
   <p>The Listen step is organized into three sequential stages, each powered by specialized AI agents working in a ReAct loop:</p>
 
@@ -212,7 +215,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 6: SIGNAL SCANNER ===== -->
 <div class="page">
-  <h1>4. <span class="highlight">The Signal Scanner Agent</span></h1>
+  <h2 class="as-h1">4. <span class="highlight">The Signal Scanner Agent</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">The intelligent core of the Listen step.</span></p>
   <p>The Signal Scanner is the primary AI agent in the Listen step. It operates in a continuous ReAct (Reasoning + Acting) loop: it observes the information environment, reasons about what it finds, acts to gather more context, and refines its analysis iteratively.</p>
 
@@ -236,7 +239,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 7: SCORING ===== -->
 <div class="page">
-  <h1>5. <span class="highlight">Signal Scoring</span></h1>
+  <h2 class="as-h1">5. <span class="highlight">Signal Scoring</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">The Pre-Kayros Index (PKI).</span></p>
   <p>Each signal is scored on a 0-10 scale across five criteria, producing a composite Pre-Kayros Index score. This scoring enables objective comparison across signals and provides decision-makers with a clear prioritization framework.</p>
 
@@ -264,7 +267,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 8: ENRICHMENT ===== -->
 <div class="page">
-  <h1>6. <span class="highlight">Context Enrichment</span></h1>
+  <h2 class="as-h1">6. <span class="highlight">Context Enrichment</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">From raw signal to actionable intelligence.</span></p>
   <p>A raw signal has limited value. A signal enriched with context, history, and cross-references becomes actionable intelligence. The enrichment stage achieves this through a multi-step process:</p>
 
@@ -287,7 +290,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 9: REGULATORY ===== -->
 <div class="page">
-  <h1>7. <span class="highlight">Regulatory Risk Detection</span></h1>
+  <h2 class="as-h1">7. <span class="highlight">Regulatory Risk Detection</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">Proactive compliance wired into the listening process.</span></p>
   <p>One of the most powerful applications of the Listen step is the early detection of regulatory signals. The Regulatory Risk agent monitors over 200 regulatory sources across jurisdictions (EU, US, APAC) and feeds detected changes directly into the signal pipeline.</p>
 
@@ -307,7 +310,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
 
 <!-- ===== PAGE 10: CONCLUSION ===== -->
 <div class="page">
-  <h1>8. <span class="highlight">Conclusion</span></h1>
+  <h2 class="as-h1">8. <span class="highlight">Conclusion</span></h2>
   <p class="lead" style="margin-top:4mm"><span class="accent-text">Listen as a strategic capability.</span></p>
   <p>In an era of information abundance, the competitive advantage no longer belongs to organizations that have access to the most data — but to those that can <strong>separate signal from noise</strong> most effectively and act on what they find.</p>
   <p>KayrosLab's Listen step provides this capability through a structured, AI-augmented pipeline that transforms raw information into scored, enriched, and prioritized strategic signals. By combining the tireless scanning power of AI agents with the contextual judgment of human reviewers, Listen delivers what neither humans nor machines can achieve alone:</p>

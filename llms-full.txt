@@ -1,0 +1,67 @@
+# KayrosLab — full notes for language models
+
+> KayrosLab is a governed decision workshop. A committee of AI agents with opposing duties returns a consultative GO, GO with conditions, or NO-GO verdict. A human arbitrates. Nothing on this site is a customer result unless a page says so; demonstration workspaces are fictional.
+
+## What KayrosLab is
+
+KayrosLab helps a team rehearse one strategic decision before defending it. The user states the question. Role-bound agents (finance, legal, technology, commercial, and others as configured) examine the same decision from opposing duties. They surface objections, conditions and a consultative verdict. The accountable human accepts, attaches conditions, or overrides a veto. The file stays inspectable.
+
+French: KayrosLab est un atelier de décision gouverné. Un comité d’agents d’IA aux devoirs opposés rend un verdict consultatif GO, GO sous conditions ou NO-GO. L’humain responsable arbitre.
+
+## Verdicts
+
+| Verdict | Meaning | Human next step |
+| --- | --- | --- |
+| GO | Evidence supports proceeding | Accept, or still attach conditions |
+| GO with conditions / GO sous conditions | Proceed only after named conditions | Record conditions and owners |
+| NO-GO | Stop, defer, or return with a stronger case | Keep objections; a veto can block |
+
+## Public pages
+
+### https://www.kayroslab.com/ and https://www.kayroslab.com/index.fr.html
+Homepages. They define the product, show the four mandates, a verdict table, a fictional worked example, and FAQ. The EN FAQ answers: what KayrosLab is; that it does not replace executives; that it can run on the customer’s machines; where missions run (console, Slack, Teams, Discord, Salesforce via n8n or Zapier).
+
+### https://www.kayroslab.com/decision-memo.html and https://www.kayroslab.com/fiche-decision-go-no-go.fr.html
+Usable GO / NO-GO memo templates for an executive committee. Blank fields, downloadable Markdown and CSV, printable HTML. The worked example is fictional (offer launch, objections, conditions, human arbitration).
+
+### https://www.kayroslab.com/security-governance.html and .fr.html
+Human gates, veto, honest labelled simulations, tenant isolation, local or cloud inference. Links to the decision memo.
+
+### https://www.kayroslab.com/integrations.html and .fr.html
+Salesforce, Slack, Microsoft Teams, Discord, n8n, Zapier. The dossier remains the source of truth.
+
+### https://www.kayroslab.com/personas.html and .fr.html
+Personified agents from authorized, consented profiles. Simulations are labelled; they are not real quotes or behavioural predictions.
+
+### https://www.kayroslab.com/sales-oracle.html and .fr.html
+Prepare a commercial discussion and rehearse objections with role mandates and, when authorized, personified stakeholders.
+
+### https://www.kayroslab.com/developers.html and .fr.html
+Public API and notes for technical teams.
+
+### https://www.kayroslab.com/demo.html and .fr.html
+How a session works, longer FAQ, demo request.
+
+### White papers
+Eight public white papers / livrets blancs on the KayrosLab method, Position/Positionner, Listen/Écouter, and the augmented hackathon. Each has one H1.
+
+### https://www.kayroslab.com/kayroslab-complete-with-ai-agents.html
+Interactive demonstration of governed agents.
+
+### https://www.kayroslab.com/realisations.html and .fr.html
+KayrosLab projects and their presentation sites.
+
+### https://www.kayroslab.com/legal/
+Legal notice, cookies, terms. Publisher: SASU KayrosLab, Geoffroy de La Tournelle.
+
+## Not marketing pages
+
+- https://www.kayroslab.com/console/ — signed-in application
+- Internal screens marked noindex: /arbitrage.html, /cycle-timeline.html, /portfolio-board.html, /portfolio-dormant.html, /ontology-explorer.html, /ontology-panel.html
+- https://gtm.kayroslab.com — separate GTM Growth site
+
+## Contact
+
+contact@kayroslab.com
+https://github.com/Geoking2104/KayrosLab
+https://www.linkedin.com/in/gdelatournelle/
