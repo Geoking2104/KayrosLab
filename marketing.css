@@ -667,6 +667,28 @@ p.mock-cap.center{padding:14px 0 0}
 .h-outcomes{border-top:1px solid #d4dcd5}
 .h-outcomes>div{display:grid;grid-template-columns:minmax(145px,.7fr) 1.3fr;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid #d4dcd5}
 .h-outcomes p{margin:0;color:#43524e}
+.h-updated{margin:10px 0 0;color:#5a6c66;font-size:13px}
+.h-compare{width:100%;border-collapse:collapse;margin-top:8px;background:#fff}
+.h-compare caption{caption-side:top;text-align:left;margin:0 0 10px;color:#43524e;font-size:14px}
+.h-compare th,.h-compare td{border-bottom:1px solid #d4dcd5;padding:12px 10px;text-align:left;vertical-align:top;font-size:14px;line-height:1.45}
+.h-compare thead th{color:#173b36;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.h-compare tbody th{font-weight:700}
+@media(min-width:621px){
+  .h-compare tbody th,.h-compare .h-v{white-space:nowrap}
+}
+.memo{padding:28px 0 72px}
+.memo h2{margin:28px 0 10px;font-size:clamp(24px,3vw,32px)}
+.memo h3{margin:18px 0 8px;font-size:20px}
+.memo p,.memo li{max-width:46em;line-height:1.6}
+.memo ul,.memo ol{padding-left:1.2rem}
+.memo table{width:100%;border-collapse:collapse;margin:12px 0 20px;background:#fff}
+.memo th,.memo td{border:1px solid #d4dcd5;padding:10px;text-align:left;vertical-align:top;font-size:14px}
+.memo .note{color:#5a6c66;font-size:14px}
+.memo .dl{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 8px}
+@media print{
+  .nav,.mnav,.h-sticky,footer,.page-cta,.no-print{display:none!important}
+  .memo{padding:0}
+}
 .h-badge{margin:20px 0 0;color:#52615c;line-height:1.5}
 .h-badge a,.h-story .h-link{color:#0f766e}
 .h-tools{padding:66px 0;background:#f3f4ee;border-top:1px solid #e0e4dc;border-bottom:1px solid #e0e4dc}

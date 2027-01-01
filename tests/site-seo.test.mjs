@@ -38,7 +38,7 @@ test('sitemap.xml liste chaque page FR/EN avec son canonical et ses hreflang', a
 
 test('le déploiement GitHub Pages publie robots.txt et sitemap.xml', async () => {
   const wf = await read('.github/workflows/deploy-positionning-pages.yml');
-  assert.match(wf, /404\.html robots\.txt sitemap\.xml; do/);
+  assert.match(wf, /404\.html robots\.txt sitemap\.xml llms\.txt llms-full\.txt; do/);
 });
 
 test('les déploiements Vercel de ce dépôt ne sont pas indexés', async () => {
@@ -50,7 +50,14 @@ test('les déploiements Vercel de ce dépôt ne sont pas indexés', async () => 
 test('chaque URL du sitemap a un canonical identique et n’est pas en noindex (legal/ inclus)', async () => {
   const sitemap = await read('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.ok(locs.length >= 32, `sitemap trop court : ${locs.length}`);
+  assert.ok(locs.length >= 28, `sitemap trop court : ${locs.length}`);
+  assert.match(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  for (const ui of ['arbitrage.html', 'cycle-timeline.html', 'portfolio-board.html', 'portfolio-dormant.html', 'ontology-explorer.html', 'ontology-panel.html']) {
+    assert.doesNotMatch(sitemap, new RegExp(ui.replace('.', '\\.')));
+    assert.match(await read(ui), /<meta name="robots" content="noindex, nofollow">/);
+  }
+  assert.match(sitemap, /decision-memo\.html/);
+  assert.match(sitemap, /fiche-decision-go-no-go\.fr\.html/);
   for (const loc of locs) {
     const path = new URL(loc).pathname.replace(/^\//, '') || 'index.html';
     const file = path.endsWith('/') ? `${path}index.html` : path;
@@ -63,6 +70,34 @@ test('chaque URL du sitemap a un canonical identique et n’est pas en noindex (
 
 test('404.html est en noindex (la page redirige en JS vers l’accueil)', async () => {
   assert.match(await read('404.html'), /<meta name="robots" content="noindex">/);
+});
+
+test('llms.txt et llms-full.txt listent les pages publiques réelles', async () => {
+  const llms = await read('llms.txt');
+  const full = await read('llms-full.txt');
+  for (const needle of ['https://www.kayroslab.com/', 'decision-memo.html', 'fiche-decision-go-no-go.fr.html', 'security-governance.html']) {
+    assert.ok(llms.includes(needle), `llms.txt sans ${needle}`);
+    assert.ok(full.includes(needle), `llms-full.txt sans ${needle}`);
+  }
+  assert.match(llms, /GO, GO with conditions, or NO-GO/);
+});
+
+test('chaque livre blanc n’a qu’un seul H1', async () => {
+  for (const file of ['whitepaper-kayroslab.html', 'livret-blanc-kayroslab.html', 'whitepaper-position.html', 'livret-blanc-positionner.html', 'whitepaper-listen.html', 'livret-blanc-ecouter.html', 'whitepaper-hackathon.html', 'livret-blanc-hackathon.html']) {
+    const html = await read(file);
+    assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${file} doit garder un seul H1`);
+    assert.match(html, /<meta name="description"/);
+  }
+});
+
+test('les accueils exposent Organization, WebSite et FAQPage', async () => {
+  for (const file of ['index.html', 'index.fr.html']) {
+    const html = await read(file);
+    assert.match(html, /"@type":"Organization"/);
+    assert.match(html, /"@type":"WebSite"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /<table class="h-compare">/);
+  }
 });
 
 test('validation-proposition.html reste en noindex et hors sitemap', async () => {

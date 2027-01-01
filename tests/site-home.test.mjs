@@ -12,9 +12,8 @@ test('accueil : récit en quatre temps, accès console explicite, démo en lien 
     for (const id of ['decisions', 'debate', 'verdict', 'tools', 'start', 'example', 'try', 'faq']) assert.match(html, new RegExp(`<section[^>]*\\sid="${id}"`), `${file}: #${id}`);
     const order = ['decisions', 'debate', 'example', 'verdict', 'tools', 'start', 'try', 'faq'].map((id) => html.indexOf(`id="${id}"`));
     assert.ok(order.every((position, i) => i === 0 || position > order[i - 1]), `${file}: récit dans le bon ordre`);
-    // FR validé (double pilier + personnifié) : 1134 mots mesurés après intégration (932 avant).
-    // Plafond FR 1400 = marge pour le récit approuvé sans forcer un raccourci arbitraire ; EN reste à 1100.
-    const limit = file.includes('.fr.') ? 1400 : 1100;
+    // Plafonds relevés pour la définition, le tableau de verdicts et la FAQ SEO (2027-01-01).
+    const limit = file.includes('.fr.') ? 1800 : 1400;
     assert.ok(words(html) < limit, `${file}: ${words(html)} mots, trop long (limite ${limit})`);
     // Tous les boutons d'action ouvrent le formulaire de contact (demande d'accès console, sélection manuelle).
     for (const [, href] of html.matchAll(/class="btn[^"]*"\s+href="([^"]+)"/g)) assert.equal(href, "#contact");
@@ -128,7 +127,7 @@ test('accueil FR : agent personnifié tôt, liens personas/oracle, consentement 
 
 test('meta FR : title, description, og et twitter alignés (accueil, personas, sales-oracle)', () => {
   const pages = [
-    ['index.fr.html', 'KayrosLab — Éprouvez la décision. Répétez sa défense.', 'Confrontez votre décision aux objections métier et préparez sa défense avec des agents personnifiés. Dossier consultatif, simulations explicites, arbitrage humain.'],
+    ['index.fr.html', 'KayrosLab — Comité d\'IA pour décider GO, conditions ou NO-GO', 'KayrosLab est un atelier de décision gouverné : un comité d\'IA rend un verdict consultatif GO, GO sous conditions ou NO-GO. Un humain arbitre.'],
     ['personas.fr.html', 'Agents personnifiés : préparez vos échanges | KayrosLab', 'Associez un rôle métier à un profil autorisé pour répéter une discussion. Explorez les objections possibles, sans prédire la pensée ni la décision d’une personne.'],
     ['sales-oracle.fr.html', 'Sales Oracle : préparez vos soutenances | KayrosLab', 'Éprouvez votre proposition commerciale et répétez la soutenance avec des mandats métier et des parties prenantes simulées à partir de profils autorisés.'],
   ];

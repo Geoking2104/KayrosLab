@@ -23,7 +23,7 @@ copy_if() {
   fi
 }
 
-for f in index.html index.fr.html integrations.html integrations.fr.html sales-oracle.html sales-oracle.fr.html personas.html personas.fr.html security-governance.html security-governance.fr.html developers.html developers.fr.html demo.html demo.fr.html marketing.css tokens.css site.css studio.css 404.html; do
+for f in index.html index.fr.html integrations.html integrations.fr.html sales-oracle.html sales-oracle.fr.html personas.html personas.fr.html security-governance.html security-governance.fr.html developers.html developers.fr.html demo.html demo.fr.html realisations.html realisations.fr.html decision-memo.html decision-memo.md decision-memo.csv fiche-decision-go-no-go.fr.html fiche-decision-go-no-go.fr.md fiche-decision-go-no-go.fr.csv marketing.css tokens.css site.css studio.css 404.html robots.txt sitemap.xml llms.txt llms-full.txt; do
   copy_if "${APP_DIR}/${f}" "${stage}/${f}"
 done
 
