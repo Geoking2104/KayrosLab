@@ -18,11 +18,11 @@ RUN groupadd --gid 10001 timesfm \
 WORKDIR /app
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir --requirement requirements.txt
-COPY --chown=timesfm:timesfm timesfm_service.py ./
+COPY --chown=timesfm:timesfm timesfm_service.py inference_runner.py forecast_worker.py ./
 
 USER 10001:10001
 EXPOSE 8001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10m --retries=3 \
-  CMD python -c "import json,urllib.request; data=json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)); raise SystemExit(0 if data.get('model_loaded') else 1)"
+  CMD python -c "import json,urllib.request; data=json.load(urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)); raise SystemExit(0 if data.get('status') == 'ok' else 1)"
 
 CMD ["python", "-m", "uvicorn", "timesfm_service:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "1", "--no-server-header"]

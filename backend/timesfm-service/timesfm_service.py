@@ -10,15 +10,11 @@ import logging
 import math
 import os
 import secrets
-import threading
-from contextlib import asynccontextmanager
 from typing import Annotated
 
-import numpy as np
-import timesfm
-import torch
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from inference_runner import InferenceRunner, InferenceUnavailable
 
 MODEL_ID = os.getenv("TIMESFM_MODEL_ID", "google/timesfm-2.5-200m-pytorch")
 MAX_CONTEXT = min(16_384, max(32, int(os.getenv("TIMESFM_MAX_CONTEXT", "1024"))))
@@ -34,54 +30,17 @@ logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("kayros.timesfm")
 
 
-class ModelState:
-    model = None
-    error: str | None = None
-    lock = threading.Lock()
-
-
-state = ModelState()
-
-
-def load_model():
-    torch.set_float32_matmul_precision("high")
-    torch.set_num_threads(max(1, int(os.getenv("TIMESFM_TORCH_THREADS", "2"))))
-    logger.info("Loading TimesFM model %s", MODEL_ID)
-    model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(MODEL_ID)
-    model.compile(
-        timesfm.ForecastConfig(
-            max_context=MAX_CONTEXT,
-            max_horizon=MAX_HORIZON,
-            normalize_inputs=True,
-            use_continuous_quantile_head=True,
-            force_flip_invariance=True,
-            infer_is_positive=True,
-            fix_quantile_crossing=True,
-        )
-    )
-    logger.info("TimesFM model loaded and compiled")
-    return model
-
-
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
-    try:
-        state.model = load_model()
-        state.error = None
-    except Exception as exc:  # keep diagnostics in logs, not in HTTP responses
-        state.error = type(exc).__name__
-        logger.exception("TimesFM model initialisation failed")
-        raise
-    yield
-    state.model = None
-
+# Retain a lightweight HTTP process; only a bounded child imports PyTorch.
+runner = InferenceRunner(
+    min_available_mib=max(3072, int(os.getenv("TIMESFM_MIN_AVAILABLE_MIB", "3072"))),
+    timeout_seconds=min(45, max(5, int(os.getenv("TIMESFM_INFERENCE_TIMEOUT_SECONDS", "25")))),
+)
 
 app = FastAPI(
     title="KayrosLab TimesFM Forecast Service",
     version="1.0.0",
     docs_url=None,
     redoc_url=None,
-    lifespan=lifespan,
 )
 
 
@@ -117,9 +76,12 @@ def require_token(authorization: Annotated[str | None, Header()] = None):
 @app.get("/health")
 def health():
     return {
-        "status": "ok" if state.model is not None else "starting",
+        "status": "ok",
         "model": MODEL_ID,
-        "model_loaded": state.model is not None,
+        "model_loaded": False,  # no persistent in-process model
+        "model_mode": "on-demand",
+        "forecast_busy": runner.busy(),
+        "forecast_admissible": runner.has_headroom() and not runner.busy(),
         "max_context": MAX_CONTEXT,
         "max_horizon": MAX_HORIZON,
         "max_batch": MAX_BATCH,
@@ -128,30 +90,10 @@ def health():
 
 @app.post("/forecast", dependencies=[Depends(require_token)])
 def forecast(request: ForecastRequest):
-    if state.model is None:
-        raise HTTPException(status_code=503, detail="model unavailable")
-
-    inputs = [np.asarray(series[-MAX_CONTEXT:], dtype=np.float32) for series in request.inputs]
+    if len(request.inputs) * request.horizon > 8192:
+        raise HTTPException(status_code=422, detail="forecast output budget exceeded")
     try:
-        # The PyTorch decoder is shared and intentionally serialised. Batching
-        # still gives portfolio throughput without unsafe concurrent mutation.
-        with state.lock:
-            point, raw_quantiles = state.model.forecast(horizon=request.horizon, inputs=inputs)
-    except Exception:
-        logger.exception("TimesFM forecast failed")
-        raise HTTPException(status_code=503, detail="forecast unavailable") from None
-
-    # TimesFM 2.5 returns [mean, P10, ..., P90]. The mean is already returned
-    # separately as point_forecast, so expose only the nine labelled quantiles.
-    quantile_forecast = raw_quantiles[:, :, 1:]
-    return {
-        "point_forecast": point.tolist(),
-        "quantile_forecast": quantile_forecast.tolist(),
-        "quantiles": QUANTILES,
-        "model_id": MODEL_ID,
-        "simulated": True,
-        "provenance": (
-            f"{MODEL_ID} | timesfm=2.0.2 | context={MAX_CONTEXT} "
-            f"| horizon={request.horizon}"
-        ),
-    }
+        return runner.run(request.model_dump())
+    except InferenceUnavailable:
+        logger.warning("TimesFM forecast unavailable (worker busy, memory, model cache or timeout)")
+        raise HTTPException(status_code=503, detail="forecast unavailable; retry when capacity permits") from None

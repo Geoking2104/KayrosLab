@@ -24,7 +24,7 @@ Observed KPI readings
   -> ToolRegistry: projection.forecast
   -> bounded Node adapter/cache
   -> loopback-only Python service
-  -> TimesFM 2.5 warm model
+  -> one-shot TimesFM child process (on cache miss)
   -> P10..P90 + point forecast
   -> uncertainty assessment
   -> Postgres latest snapshot + governed API response
@@ -97,9 +97,11 @@ KAYROS_TIMESFM_ENDPOINT=http://127.0.0.1:8001
 KAYROS_TIMESFM_TOKEN=<shared-random-token>
 ```
 
-Model weights are downloaded from Hugging Face on the first start and retained
-in the `kayroslab-timesfm-model-cache-v1` volume. The first readiness check can
-therefore take several minutes.
+The on-demand process requires weights already provisioned in the existing
+`kayroslab-timesfm-model-cache-v1` volume. Provision a reviewed model cache in a
+separate controlled operation on a host with enough RAM; there is no automatic
+model download from a forecast request. A cold request can be slower or fail
+with 503 if the model cache or the required RAM is unavailable.
 
 ## OVH deployment
 
@@ -141,3 +143,24 @@ if TimesFM becomes a production-critical dependency.
 
 Review upstream release notes and model licensing before changing model IDs or
 making the service externally accessible.
+
+## Low-memory runtime (on-demand release)
+
+The HTTP service no longer imports PyTorch/NumPy/TimesFM or retains a warm model.
+On a Node cache miss, a single child loads the existing model cache, performs
+the requested forecast, and exits. Concurrent requests are refused with 503
+rather than queueing in RAM. The child process group is terminated and reaped
+on timeout; no new model dependencies or paid APIs are introduced. A host
+`MemAvailable` of at least 3072 MiB is required; the check is a conservative
+admission signal, not a reservation or proof of enough RAM throughout inference.
+The default child deadline is 25 seconds, bounded at 45 seconds. Set the
+Node client timeout and reverse-proxy budget above the chosen child deadline
+before changing it. The HTTP health check reports the lightweight service,
+not model readiness; `forecast_admissible` and `forecast_busy` report the
+current admission state, not the availability of model weights.
+
+The model volume and governance/forecast response contract are unchanged.
+No Docker socket or new privilege is granted. Actual cold-start latency,
+peak RSS, valid forecast, cache hit, low-memory refusal and post-exit
+memory return must be measured on a suitable runner before an OVH rollout.
+Do not build the PyTorch image on the already constrained shared VPS.
