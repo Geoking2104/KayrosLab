@@ -2,6 +2,10 @@
 
 KayrosLab exposes a stateless **Streamable HTTP MCP server** at `POST /mcp`. It lets AI coding tools discover and consume governed KayrosLab APIs without copying API schemas into prompts or exposing a broad backend secret.
 
+## Committee reviews from a client chat
+
+A client chat can submit a question to a console committee, reconnect to the same mission and read the recorded human decision. This pilot uses Streamable HTTP at `/v1/public/mcp` and a console integration key. The illustrated guides cover setup, tool permissions and the conversation from submission to arbitration. [English](committee-chat-mcp.md) · [Français](committee-chat-mcp.fr.md)
+
 ## Security model
 
 - One random token per coding tool or automation.

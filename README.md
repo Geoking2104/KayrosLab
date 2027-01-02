@@ -157,6 +157,7 @@ The public pitch stays buyer-facing. Architects and builders can go deeper:
 - Public repository (this one)
 - Whitepaper
 - Live multi-agent demo
+- Consult a KayrosLab committee from a client chat (MCP pilot) — illustrated guide in [English](docs/committee-chat-mcp.md) and [français](docs/committee-chat-mcp.fr.md).
 - Public API v1 (`https://api.kayroslab.com/docs`) — launch a mission from your CRM or automation and receive the verdict
 - Native Slack, Teams and Discord connectors
 - Console API under `/v1/console/*`: companies, projects and their graphs, pipelines (`/projects/:id/pipelines`, `resume`, `approve`, `cancel`), skills, contexts, members and invitations. Details in [`docs/CONSOLE-HYBRID-AGENTS.md`](docs/CONSOLE-HYBRID-AGENTS.md)

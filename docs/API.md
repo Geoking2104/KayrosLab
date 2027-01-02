@@ -5,6 +5,7 @@ Reference for the HTTP surfaces exposed by **api.kayroslab.com** (Fastify backen
 | Surface | Audience | Auth | Stability |
 |---|---|---|---|
 | [Public API v1](#public-api-v1) — `/v1/public/*` | CRMs and automation tools (Salesforce via n8n / Zapier, Make…) | API key `kl_live_…` | **Stable, documented in OpenAPI 3.1** |
+| Committee MCP — `/v1/public/mcp` | Client chats calling a console committee | Console integration key | Pilot · [English guide](committee-chat-mcp.md) · [Guide français](committee-chat-mcp.fr.md) |
 | [Developer Portal MCP](#developer-portal-mcp) — `/mcp` | Agentic clients (Codex, Claude Code, Cursor) | MCP bearer token | Stable, scoped |
 | [Application API](#application-api-internal) — `/v1/*` | The console, the Salon and the public demos | Console session (Bearer) or public demo routes | Internal — may change without notice |
 
